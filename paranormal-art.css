@@ -156,3 +156,19 @@ body.unlock-open{overflow:hidden}
 @keyframes unlock-meter{to{transform:scaleX(1)}}
 @media(max-width:360px){.unlock-panel{padding:19px 15px 18px}.unlock-art{width:90px}.unlock-title{font-size:25px}}
 @media(prefers-reduced-motion:reduce){.unlock-sequence *,.unlock-sequence *:before,.unlock-sequence *:after{animation:none!important;transition:none!important}.unlock-scan{display:none}.unlock-track:before{transform:scaleX(1)}}
+
+/* Original illustrated film scenes — preserve the previous lock animation as a fallback. */
+.story-film{display:none;position:absolute;inset:0;width:100%;height:100%;object-fit:contain;background:#09090d;pointer-events:none}
+.story-film.film-active{display:block}
+.cinema-stage .story-film{z-index:6}
+.cinema-stage[data-scene="3"] .story-film,.cinema-stage[data-scene="4"] .story-film{filter:brightness(.42)}
+.unlock-panel{width:min(100%,700px);padding:24px 24px 20px}
+.unlock-visual:has(.film-active){width:100%;height:auto;aspect-ratio:700/440;border:1px solid #a1815c;background:#09090d;box-shadow:inset 0 0 16px #000,0 0 0 3px #342029}
+.unlock-visual .story-film{z-index:3}
+.unlock-visual:has(.film-active) .unlock-seal{left:auto;right:9px;bottom:8px;font-size:9px;padding:5px 8px;letter-spacing:.6px;transform:translate(0,10px) rotate(-4deg)}
+.unlock-sequence[data-phase="1"] .unlock-visual:has(.film-active) .unlock-seal,.unlock-sequence[data-phase="2"] .unlock-visual:has(.film-active) .unlock-seal{transform:translate(0,0) rotate(-4deg)}
+.unlock-title{min-height:0;margin-top:3px}
+.unlock-desc{min-height:2.8em;margin:8px 0 14px}
+.unlock-sequence.playing .unlock-track:before{animation-duration:var(--unlock-duration,8300ms)}
+@media(max-height:650px) and (orientation:landscape){.unlock-panel{max-width:510px;padding:12px 18px}.unlock-visual:has(.film-active){max-height:44dvh;aspect-ratio:auto;height:44dvh}.unlock-kicker{margin-bottom:6px}.unlock-title{font-size:24px}.unlock-desc{margin:4px 0 8px;min-height:1.4em}.unlock-status{margin:6px 0 4px}}
+@media(max-width:390px){.unlock-panel{padding:19px 14px 16px}.unlock-visual:has(.film-active) .unlock-seal{font-size:8px;padding:4px 6px}.unlock-title{font-size:25px}}
